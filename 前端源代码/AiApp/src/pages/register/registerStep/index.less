@@ -1,0 +1,329 @@
+.register-step-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #baf1ff 100%);
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+/* 步骤指示器 */
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60rpx;
+  padding: 0 20rpx;
+  
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 25rpx;
+      left: 60%;
+      width: 80%;
+      height: 4rpx;
+      background: rgba(255, 255, 255, 0.3);
+      z-index: 1;
+    }
+    
+    &.completed:not(:last-child)::after {
+      background: #4CAF50;
+    }
+    
+    .step-number {
+      width: 50rpx;
+      height: 50rpx;
+      border-radius: 50%;
+      background: rgb(255, 255, 255);
+      color: #484848;
+      border: 2rpx solid #484848;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24rpx;
+      font-weight: bold;
+      margin-bottom: 10rpx;
+      position: relative;
+      z-index: 2;
+    }
+    
+    &.active .step-number {
+      background: #4CAF50;
+      box-shadow: 0 0 20rpx rgba(76, 175, 80, 0.5);
+    }
+    
+    &.completed .step-number {
+      background: #4CAF50;
+    }
+    
+    .step-title {
+      font-size: 24rpx;
+      color: #333;
+      text-align: center;
+      opacity: 0.8;
+    }
+    
+    &.active .step-title {
+      opacity: 1;
+      font-weight: bold;
+    }
+  }
+}
+
+/* 步骤内容 */
+.step-content {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+  min-height: 800rpx;
+}
+
+.step-desc {
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+}
+
+/* 基本信息步骤 */
+.basic-info-step {
+  .section-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20rpx;
+  }
+  
+  .avatar-section {
+    margin-bottom: 40rpx;
+    
+    .avatar-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20rpx;
+      position: relative;
+      
+      .avatar-image {
+        width: 160rpx;
+        height: 160rpx;
+        border-radius: 50%;
+        border: 6rpx solid #f0f0f0;
+      }
+      
+      .avatar-edit-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 8rpx 16rpx;
+        border-radius: 20rpx;
+        font-size: 22rpx;
+        white-space: nowrap;
+      }
+    }
+  }
+  
+  .intro-section {
+    .intro-textarea {
+      width: 100%;
+      min-height: 200rpx;
+      border: 2rpx solid #e0e0e0;
+      border-radius: 12rpx;
+      padding: 20rpx;
+      font-size: 28rpx;
+      line-height: 1.5;
+      margin-top: 20rpx;
+      box-sizing: border-box;
+      
+      &:focus {
+        border-color: #667eea;
+      }
+    }
+    
+    .char-count {
+      display: block;
+      text-align: right;
+      font-size: 24rpx;
+      color: #999;
+      margin-top: 10rpx;
+    }
+  }
+}
+
+/* 详细信息步骤 */
+.detail-info-step {
+  .form-section {
+    .form-item {
+      margin-bottom: 30rpx;
+      
+      .form-label {
+        display: block;
+        font-size: 28rpx;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15rpx;
+      }
+      
+      .form-input {
+        width: 100%;
+        height: 80rpx;
+        border: 2rpx solid #e0e0e0;
+        border-radius: 12rpx;
+        padding: 0 20rpx;
+        font-size: 28rpx;
+        box-sizing: border-box;
+        
+        &:focus {
+          border-color: #667eea;
+        }
+      }
+      
+      .form-textarea {
+        width: 100%;
+        min-height: 120rpx;
+        border: 2rpx solid #e0e0e0;
+        border-radius: 12rpx;
+        padding: 20rpx;
+        font-size: 28rpx;
+        line-height: 1.5;
+        box-sizing: border-box;
+        
+        &:focus {
+          border-color: #667eea;
+        }
+      }
+      
+      .picker-view {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 80rpx;
+        border: 2rpx solid #e0e0e0;
+        border-radius: 12rpx;
+        padding: 0 20rpx;
+        box-sizing: border-box;
+        
+        .picker-text {
+          font-size: 28rpx;
+          color: #333;
+        }
+        
+        .picker-placeholder {
+          font-size: 28rpx;
+          color: #999;
+        }
+        
+        .picker-arrow {
+          font-size: 32rpx;
+          color: #999;
+        }
+      }
+    }
+  }
+}
+
+/* 完成步骤 */
+.complete-step {
+  text-align: center;
+  padding: 80rpx 0;
+  
+  .success-icon {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    background: #4CAF50;
+    color: #333;
+    font-size: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 40rpx;
+    box-shadow: 0 10rpx 30rpx rgba(76, 175, 80, 0.3);
+  }
+  
+  .success-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20rpx;
+  }
+  
+  .success-desc {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 60rpx;
+  }
+  
+  .complete-actions {
+    .complete-button {
+      width: 300rpx;
+      height: 80rpx;
+      background: linear-gradient(135deg, #ffffff 0%, #a1f6ff 100%);
+      color: #333;
+      border: none;
+      border-radius: 40rpx;
+      font-size: 30rpx;
+      font-weight: bold;
+      box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+    }
+  }
+}
+
+/* 步骤操作按钮 */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 60rpx;
+  
+  .skip-button {
+    width: 200rpx;
+    height: 80rpx;
+    background: transparent;
+    color: #999;
+    border: 2rpx solid #e0e0e0;
+    border-radius: 40rpx;
+    font-size: 28rpx;
+  }
+  
+  .next-button {
+    width: 200rpx;
+    height: 80rpx;
+    background: linear-gradient(135deg, #93dbff 0%, #ffffff 100%);
+    color: #333;
+    border: none;
+    border-radius: 40rpx;
+    font-size: 28rpx;
+    font-weight: bold;
+    box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .register-step-container {
+    padding: 30rpx 20rpx;
+  }
+  
+  .step-content {
+    padding: 30rpx;
+  }
+  
+  .step-actions {
+    .skip-button,
+    .next-button {
+      width: 180rpx;
+      height: 70rpx;
+      font-size: 26rpx;
+    }
+  }
+}
